@@ -62,7 +62,6 @@ export function ArcaneArtworkBanner({
           src={assetUrl(coverImage)}
           alt={title || subtitle || 'MAGICCHEAT'}
           className="mc-cover-img"
-          loading="lazy"
           decoding="async"
         />
       )}

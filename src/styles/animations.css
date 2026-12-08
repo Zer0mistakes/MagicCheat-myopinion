@@ -20,13 +20,11 @@
 
 @keyframes figureFadeIn {
   0% {
-    opacity: 0;
-    transform: translateX(-50%) scale(1.03);
-    filter: blur(6px);
+    opacity: 0.25;
+    filter: blur(3px);
   }
   100% {
     opacity: 1;
-    transform: translateX(-50%) scale(1);
     filter: blur(0px);
   }
 }
@@ -135,6 +133,9 @@
   .mc-hero-figure,
   .mc-hero-rays {
     animation: none !important;
+  }
+
+  .mc-mask-inner {
     transform: none !important;
   }
 

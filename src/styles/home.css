@@ -87,7 +87,7 @@
   z-index: 2;
   pointer-events: none;
   user-select: none;
-  animation: figureFadeIn 0.85s var(--mc-ease-out) both;
+  animation: figureFadeIn 0.45s var(--mc-ease-out) both;
   filter: drop-shadow(0 0 36px rgba(77, 124, 254, 0.25));
 }
 
