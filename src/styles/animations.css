@@ -1,0 +1,168 @@
+@keyframes mcFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mcSigilAssemble {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mcSigilRingIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86) rotate(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mcMediaFade {
+  from {
+    opacity: 0.25;
+    transform: scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mcAuraFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.68;
+  }
+  50% {
+    transform: translateY(-4px) scale(1.02);
+    opacity: 0.88;
+  }
+}
+
+@keyframes mcSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mcSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes mcSpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mc-fade-up {
+  animation: mcFadeUp 0.26s var(--mc-ease-out) both;
+}
+
+.mc-sigil-assemble {
+  animation: mcSigilAssemble 0.32s var(--mc-ease-out) both;
+}
+
+.mc-sigil-ring-in {
+  animation: mcSigilRingIn 0.34s var(--mc-ease-out) both;
+}
+
+.mc-media-fade {
+  animation: mcMediaFade 0.26s var(--mc-ease-out) both;
+}
+
+.mc-aura-float {
+  animation: mcAuraFloat 7s ease-in-out infinite;
+}
+
+.mc-spin-slow {
+  animation: mcSpinSlow 48s linear infinite;
+}
+
+.mc-spin-reverse {
+  animation: mcSpinReverse 36s linear infinite;
+}
+
+/* Single-pass scroll reveal */
+.mc-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.3s var(--mc-ease-out),
+    transform 0.3s var(--mc-ease-out);
+  will-change: opacity, transform;
+}
+
+.mc-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Smooth accordion expansion with content */
+.mc-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.28s var(--mc-ease-out),
+    opacity 0.24s var(--mc-ease-out);
+}
+
+.mc-accordion-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.mc-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-fade-up,
+  .mc-sigil-assemble,
+  .mc-sigil-ring-in,
+  .mc-media-fade,
+  .mc-aura-float,
+  .mc-spin-slow,
+  .mc-spin-reverse {
+    animation: none !important;
+  }
+
+  .mc-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .mc-accordion-panel,
+  .mc-progress-fill,
+  .mc-card,
+  .mc-btn {
+    transition: none !important;
+  }
+}

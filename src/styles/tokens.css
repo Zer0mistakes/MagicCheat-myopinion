@@ -1,0 +1,169 @@
+:root {
+  /* Core Surfaces */
+  --mc-bg-void: #05050a;
+  --mc-bg-surface: #090910;
+  --mc-bg-elevated: rgba(13, 12, 22, 0.88);
+  --mc-bg-card: rgba(14, 13, 24, 0.78);
+  --mc-bg-card-hover: rgba(21, 18, 36, 0.9);
+  --mc-bg-glass: rgba(8, 8, 15, 0.78);
+  --mc-bg-input: rgba(10, 9, 18, 0.92);
+  --mc-bg-overlay: rgba(3, 3, 8, 0.86);
+
+  /* Text Hierarchy */
+  --mc-text-primary: #f5f3ff;
+  --mc-text-secondary: #b4aed0;
+  --mc-text-muted: #787296;
+  --mc-text-inverse: #05050a;
+
+  /* Arcane Accents */
+  --mc-accent: #b78bfa;
+  --mc-accent-strong: #8b5cf6;
+  --mc-accent-soft: rgba(139, 92, 246, 0.14);
+  --mc-accent-blue: #4f8cff;
+  --mc-accent-blue-soft: rgba(79, 140, 255, 0.14);
+  --mc-accent-emerald: #2dd4a8;
+  --mc-accent-emerald-soft: rgba(45, 212, 168, 0.14);
+
+  /* Semantic Statuses */
+  --mc-status-undetected: #34d399;
+  --mc-status-undetected-bg: rgba(52, 211, 153, 0.12);
+  --mc-status-undetected-border: rgba(52, 211, 153, 0.34);
+
+  --mc-status-update: #fbbf24;
+  --mc-status-update-bg: rgba(251, 191, 36, 0.12);
+  --mc-status-update-border: rgba(251, 191, 36, 0.34);
+
+  --mc-status-risk: #f87171;
+  --mc-status-risk-bg: rgba(248, 113, 113, 0.12);
+  --mc-status-risk-border: rgba(248, 113, 113, 0.36);
+
+  /* Borders */
+  --mc-border-subtle: rgba(183, 139, 250, 0.1);
+  --mc-border-card: rgba(183, 139, 250, 0.16);
+  --mc-border-hover: rgba(183, 139, 250, 0.48);
+  --mc-border-light: rgba(245, 243, 255, 0.08);
+
+  /* Typography */
+  --mc-font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --mc-font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry */
+  --mc-header-h: 70px;
+  --mc-container: 1380px;
+  --mc-container-wide: 1620px;
+  --mc-radius-card: 18px;
+  --mc-radius-lg: 22px;
+  --mc-radius-md: 12px;
+  --mc-radius-sm: 9px;
+  --mc-radius-pill: 999px;
+
+  /* Shadows & Auras */
+  --mc-shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.78);
+  --mc-shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 50px rgba(139, 92, 246, 0.16);
+  --mc-glow-accent: 0 0 24px rgba(139, 92, 246, 0.32), 0 10px 24px rgba(139, 92, 246, 0.2);
+  --mc-glow-emerald: 0 0 22px rgba(45, 212, 168, 0.24);
+
+  /* Motion */
+  --mc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --mc-ease-hover: cubic-bezier(0.2, 1, 0.4, 1);
+
+  color-scheme: dark;
+  color: var(--mc-text-primary);
+  background: var(--mc-bg-void);
+  font-family: var(--mc-font-body);
+  font-weight: 500;
+  font-synthesis: none;
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--mc-bg-void);
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(139, 92, 246, 0.12), transparent 68%),
+    var(--mc-bg-void);
+  color: var(--mc-text-primary);
+  font-family: var(--mc-font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: clip;
+  overscroll-behavior-y: contain;
+}
+
+::selection {
+  background: var(--mc-accent-strong);
+  color: var(--mc-text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--mc-font-body);
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+select {
+  font-family: var(--mc-font-body);
+  color: var(--mc-text-primary);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mc-bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mc-border-card);
+  border-radius: var(--mc-radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mc-accent);
+}
