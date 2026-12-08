@@ -1,8 +1,8 @@
-/* Full-bleed Commercial Hero Stage (no enclosing card box) */
+/* Ghost-One inspired Hero Stage (no enclosing box, no square behind character, balanced wordmark) */
 .mc-hero-stage {
   position: relative;
-  min-height: 740px;
-  height: min(92vh, 880px);
+  min-height: 760px;
+  height: min(94vh, 920px);
   width: 100%;
   overflow: hidden;
   display: flex;
@@ -10,63 +10,85 @@
   justify-content: flex-end;
   padding-top: var(--mc-header-h);
   border-bottom: 1px solid var(--mc-border-subtle);
-  background:
-    radial-gradient(ellipse 65% 55% at 50% 42%, rgba(139, 92, 246, 0.18) 0%, rgba(45, 212, 168, 0.06) 45%, transparent 72%),
-    var(--mc-bg-void);
+  background: var(--mc-bg-void);
 }
 
-.mc-hero-wordmark-wrap {
+.mc-hero-rays {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-56%);
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 48% at 50% 42%, rgba(77, 124, 254, 0.2) 0%, rgba(56, 189, 248, 0.06) 46%, transparent 74%),
+    radial-gradient(circle at 12% 35%, rgba(122, 162, 255, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 88% 35%, rgba(52, 211, 153, 0.06) 0%, transparent 45%);
+  animation: sideRaysPulse 8s ease-in-out infinite;
+}
+
+.mc-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 174, 224, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 174, 224, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black 35%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black 35%, transparent 90%);
+}
+
+/* Balanced MAGIC / CHEAT wordmark centered tightly around the character (no giant gap!) */
+.mc-hero-wordmark-wrap {
+  position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 1460px;
+  margin-inline: auto;
+  margin-top: auto;
+  margin-bottom: clamp(40px, 7vh, 74px);
+  padding-inline: 24px;
   pointer-events: none;
   user-select: none;
-  padding-inline: 24px;
 }
 
 .mc-hero-wordmark-inner {
-  max-width: var(--mc-container-wide);
-  margin-inline: auto;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 24px;
+  gap: clamp(18px, 6vw, 96px);
 }
 
 .mc-hero-wordmark {
   font-family: var(--mc-font-display);
   font-weight: 700;
   text-transform: uppercase;
-  font-size: clamp(64px, 13.5vw, 220px);
+  font-size: clamp(72px, 14.2vw, 220px);
   line-height: 0.86;
   letter-spacing: -0.025em;
-  color: rgba(245, 243, 255, 0.92);
+  color: rgba(244, 247, 252, 0.94);
 }
 
 .mc-hero-wordmark--accent {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(183, 139, 250, 0.48);
+  -webkit-text-stroke: 1.5px rgba(122, 162, 255, 0.56);
 }
 
+/* True transparent PNG figure — zero square backdrop */
 .mc-hero-figure {
   position: absolute;
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: min(620px, 78vw);
-  max-height: 82vh;
+  width: min(590px, 72vw);
+  max-height: 85vh;
   object-fit: contain;
   object-position: bottom center;
   z-index: 2;
   pointer-events: none;
   user-select: none;
-  mix-blend-mode: lighten;
-  filter: drop-shadow(0 0 42px rgba(139, 92, 246, 0.28));
-  mask-image: radial-gradient(ellipse 66% 78% at 50% 42%, black 50%, transparent 94%);
-  -webkit-mask-image: radial-gradient(ellipse 66% 78% at 50% 42%, black 50%, transparent 94%);
+  animation: figureFadeIn 0.85s var(--mc-ease-out) both;
+  filter: drop-shadow(0 0 36px rgba(77, 124, 254, 0.25));
 }
 
 .mc-hero-vignette {
@@ -77,8 +99,8 @@
   background: linear-gradient(
     to top,
     var(--mc-bg-void) 0%,
-    rgba(5, 5, 10, 0.72) 26%,
-    transparent 56%
+    rgba(6, 8, 11, 0.72) 22%,
+    transparent 52%
   );
 }
 
@@ -88,44 +110,35 @@
   width: 100%;
   max-width: var(--mc-container-wide);
   margin-inline: auto;
-  padding: 0 24px 44px;
+  padding: 0 32px 48px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 24px;
+  gap: 28px;
   flex-wrap: wrap;
 }
 
-.mc-hero-copy {
-  max-width: 540px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.mc-hero-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  flex: 1 1 340px;
-  max-width: 480px;
+.mc-hero-lead {
+  max-width: 450px;
+  font-size: 15px;
+  line-height: 1.58;
+  color: rgba(244, 247, 252, 0.86);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
 }
 
 .mc-hero-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  width: 100%;
-  justify-content: flex-end;
+  gap: 12px;
+  align-items: center;
 }
 
-/* Open Editorial KPI Strip (No nested boxes) */
+/* Open Editorial KPI Strip */
 .mc-kpi-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px;
-  padding-block: 38px;
+  padding-block: 42px;
   border-bottom: 1px solid var(--mc-border-subtle);
 }
 
@@ -135,7 +148,7 @@
   gap: 6px;
 }
 
-/* Real Cover Art Card */
+/* Real Game Cover Box */
 .mc-cover-box {
   position: relative;
   overflow: hidden;
@@ -147,7 +160,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.2s var(--mc-ease-hover), filter 0.2s ease;
+  transition: transform 0.22s var(--mc-ease-hover), filter 0.22s ease;
 }
 
 .mc-card-interactive:hover .mc-cover-img {
@@ -160,8 +173,8 @@
   pointer-events: none;
   background: linear-gradient(
     to top,
-    rgba(5, 5, 10, 0.9) 0%,
-    rgba(5, 5, 10, 0.25) 55%,
+    rgba(6, 8, 11, 0.9) 0%,
+    rgba(6, 8, 11, 0.22) 55%,
     transparent 100%
   );
 }
@@ -172,23 +185,16 @@
     height: auto;
     padding-top: calc(var(--mc-header-h) + 28px);
   }
-  .mc-hero-wordmark-wrap {
-    top: 38%;
+  .mc-hero-wordmark-inner {
+    gap: clamp(16px, 4vw, 48px);
   }
   .mc-hero-figure {
-    width: min(500px, 86vw);
-    max-height: 62vh;
+    width: min(460px, 76vw);
+    max-height: 60vh;
   }
   .mc-kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
-  }
-  .mc-hero-controls {
-    align-items: stretch;
-    max-width: 100%;
-  }
-  .mc-hero-cta-row {
-    justify-content: flex-start;
   }
 }
 
@@ -200,21 +206,25 @@
     justify-content: flex-start;
   }
   .mc-hero-wordmark-wrap {
-    top: 112px;
-    transform: none;
+    margin-top: 12px;
+    margin-bottom: 0;
     padding-inline: 16px;
   }
+  .mc-hero-wordmark-inner {
+    gap: 12px;
+  }
   .mc-hero-wordmark {
-    font-size: clamp(42px, 14vw, 84px);
+    font-size: clamp(44px, 14vw, 84px);
   }
   .mc-hero-figure {
     position: relative;
     left: auto;
     bottom: auto;
-    transform: none;
-    margin: 0 auto -36px;
-    width: min(330px, 84vw);
-    max-height: 310px;
+    transform: none !important;
+    animation: none;
+    margin: -18px auto -24px;
+    width: min(320px, 84vw);
+    max-height: 300px;
   }
   .mc-hero-bottom {
     padding: 12px 16px 32px;
@@ -232,13 +242,12 @@
     padding: 10px 12px 26px;
   }
   .mc-hero-wordmark-wrap {
-    top: 104px;
     padding-inline: 12px;
   }
   .mc-hero-figure {
     width: min(260px, 82vw);
-    max-height: 250px;
-    margin-bottom: -24px;
+    max-height: 245px;
+    margin: -12px auto -18px;
   }
   .mc-kpi-strip {
     grid-template-columns: minmax(0, 1fr);

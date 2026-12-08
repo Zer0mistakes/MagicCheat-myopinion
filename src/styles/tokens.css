@@ -1,28 +1,28 @@
 :root {
-  /* Core Surfaces */
-  --mc-bg-void: #05050a;
-  --mc-bg-surface: #090910;
-  --mc-bg-elevated: rgba(13, 12, 22, 0.88);
-  --mc-bg-card: rgba(14, 13, 24, 0.78);
-  --mc-bg-card-hover: rgba(21, 18, 36, 0.9);
-  --mc-bg-glass: rgba(8, 8, 15, 0.78);
-  --mc-bg-input: rgba(10, 9, 18, 0.92);
-  --mc-bg-overlay: rgba(3, 3, 8, 0.86);
+  /* Cold Obsidian & Steel-Ice Palette (Ghost One inspired, zero AI purple) */
+  --mc-bg-void: #06080b;
+  --mc-bg-surface: #0b0f16;
+  --mc-bg-elevated: rgba(14, 19, 28, 0.9);
+  --mc-bg-card: rgba(13, 18, 26, 0.78);
+  --mc-bg-card-hover: rgba(20, 27, 39, 0.92);
+  --mc-bg-glass: rgba(8, 11, 16, 0.78);
+  --mc-bg-input: rgba(10, 14, 21, 0.92);
+  --mc-bg-overlay: rgba(4, 6, 10, 0.86);
 
   /* Text Hierarchy */
-  --mc-text-primary: #f5f3ff;
-  --mc-text-secondary: #b4aed0;
-  --mc-text-muted: #787296;
-  --mc-text-inverse: #05050a;
+  --mc-text-primary: #f4f7fc;
+  --mc-text-secondary: #a8b4c9;
+  --mc-text-muted: #707d94;
+  --mc-text-inverse: #06080b;
 
-  /* Arcane Accents */
-  --mc-accent: #b78bfa;
-  --mc-accent-strong: #8b5cf6;
-  --mc-accent-soft: rgba(139, 92, 246, 0.14);
-  --mc-accent-blue: #4f8cff;
-  --mc-accent-blue-soft: rgba(79, 140, 255, 0.14);
-  --mc-accent-emerald: #2dd4a8;
-  --mc-accent-emerald-soft: rgba(45, 212, 168, 0.14);
+  /* Cold Steel-Ice Accents */
+  --mc-accent: #7aa2ff;
+  --mc-accent-strong: #4d7cfe;
+  --mc-accent-soft: rgba(122, 162, 255, 0.13);
+  --mc-accent-blue: #38bdf8;
+  --mc-accent-blue-soft: rgba(56, 189, 248, 0.13);
+  --mc-accent-emerald: #34d399;
+  --mc-accent-emerald-soft: rgba(52, 211, 153, 0.13);
 
   /* Semantic Statuses */
   --mc-status-undetected: #34d399;
@@ -38,10 +38,10 @@
   --mc-status-risk-border: rgba(248, 113, 113, 0.36);
 
   /* Borders */
-  --mc-border-subtle: rgba(183, 139, 250, 0.1);
-  --mc-border-card: rgba(183, 139, 250, 0.16);
-  --mc-border-hover: rgba(183, 139, 250, 0.48);
-  --mc-border-light: rgba(245, 243, 255, 0.08);
+  --mc-border-subtle: rgba(148, 174, 224, 0.12);
+  --mc-border-card: rgba(148, 174, 224, 0.18);
+  --mc-border-hover: rgba(122, 162, 255, 0.48);
+  --mc-border-light: rgba(244, 247, 252, 0.1);
 
   /* Typography */
   --mc-font-display: 'Oswald', 'Arial Narrow', sans-serif;
@@ -51,7 +51,7 @@
   /* Geometry */
   --mc-header-h: 70px;
   --mc-container: 1380px;
-  --mc-container-wide: 1620px;
+  --mc-container-wide: 1640px;
   --mc-radius-card: 18px;
   --mc-radius-lg: 22px;
   --mc-radius-md: 12px;
@@ -59,14 +59,14 @@
   --mc-radius-pill: 999px;
 
   /* Shadows & Auras */
-  --mc-shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.78);
-  --mc-shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 50px rgba(139, 92, 246, 0.16);
-  --mc-glow-accent: 0 0 24px rgba(139, 92, 246, 0.32), 0 10px 24px rgba(139, 92, 246, 0.2);
-  --mc-glow-emerald: 0 0 22px rgba(45, 212, 168, 0.24);
+  --mc-shadow-card: 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+  --mc-shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 48px rgba(77, 124, 254, 0.16);
+  --mc-glow-accent: 0 10px 26px rgba(77, 124, 254, 0.28);
+  --mc-glow-emerald: 0 10px 22px rgba(52, 211, 153, 0.22);
 
   /* Motion */
   --mc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --mc-ease-hover: cubic-bezier(0.2, 1, 0.4, 1);
+  --mc-ease-hover: cubic-bezier(0.2, 1, 0.5, 1);
 
   color-scheme: dark;
   color: var(--mc-text-primary);
@@ -96,7 +96,7 @@ body {
   width: 100%;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(139, 92, 246, 0.12), transparent 68%),
+    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(77, 124, 254, 0.11), transparent 68%),
     var(--mc-bg-void);
   color: var(--mc-text-primary);
   font-family: var(--mc-font-body);
@@ -149,7 +149,6 @@ p {
   margin: 0;
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;

@@ -42,7 +42,7 @@ import type {
   UserProfile,
 } from '../types/domain';
 
-const STORAGE_KEY = 'magiccheat_store_v1';
+const STORAGE_KEY = 'magiccheat_store_v2';
 
 interface StoreData {
   currentUserId: string | null;

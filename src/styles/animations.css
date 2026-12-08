@@ -1,3 +1,59 @@
+@keyframes revealFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes maskSlideUp {
+  0% {
+    transform: translateY(105%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes figureFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.03);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes sideRaysPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes mcMediaFade {
+  from {
+    opacity: 0.3;
+    transform: scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes mcFadeUp {
   from {
     opacity: 0;
@@ -9,110 +65,40 @@
   }
 }
 
-@keyframes mcSigilAssemble {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes mcSigilRingIn {
-  from {
-    opacity: 0;
-    transform: scale(0.86) rotate(-14deg);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-@keyframes mcMediaFade {
-  from {
-    opacity: 0.25;
-    transform: scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes mcAuraFloat {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-    opacity: 0.68;
-  }
-  50% {
-    transform: translateY(-4px) scale(1.02);
-    opacity: 0.88;
-  }
-}
-
-@keyframes mcSpinSlow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes mcSpinReverse {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
 @keyframes mcSpinner {
   to {
     transform: rotate(360deg);
   }
 }
 
+/* MaskText primitive (Ghost One style) */
+.mc-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.mc-mask-inner {
+  display: block;
+  transform: translateY(105%);
+  animation: maskSlideUp 0.65s var(--mc-ease-out) forwards;
+}
+
 .mc-fade-up {
-  animation: mcFadeUp 0.26s var(--mc-ease-out) both;
-}
-
-.mc-sigil-assemble {
-  animation: mcSigilAssemble 0.32s var(--mc-ease-out) both;
-}
-
-.mc-sigil-ring-in {
-  animation: mcSigilRingIn 0.34s var(--mc-ease-out) both;
+  animation: mcFadeUp 0.28s var(--mc-ease-out) both;
 }
 
 .mc-media-fade {
   animation: mcMediaFade 0.26s var(--mc-ease-out) both;
 }
 
-.mc-aura-float {
-  animation: mcAuraFloat 7s ease-in-out infinite;
-}
-
-.mc-spin-slow {
-  animation: mcSpinSlow 48s linear infinite;
-}
-
-.mc-spin-reverse {
-  animation: mcSpinReverse 36s linear infinite;
-}
-
 /* Single-pass scroll reveal */
 .mc-reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(22px);
   transition:
-    opacity 0.3s var(--mc-ease-out),
-    transform 0.3s var(--mc-ease-out);
+    opacity 0.55s var(--mc-ease-out),
+    transform 0.55s var(--mc-ease-out);
   will-change: opacity, transform;
 }
 
@@ -122,7 +108,7 @@
   will-change: auto;
 }
 
-/* Smooth accordion expansion with content */
+/* Smooth accordion expansion */
 .mc-accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -143,14 +129,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mc-mask-inner,
   .mc-fade-up,
-  .mc-sigil-assemble,
-  .mc-sigil-ring-in,
   .mc-media-fade,
-  .mc-aura-float,
-  .mc-spin-slow,
-  .mc-spin-reverse {
+  .mc-hero-figure,
+  .mc-hero-rays {
     animation: none !important;
+    transform: none !important;
   }
 
   .mc-reveal {

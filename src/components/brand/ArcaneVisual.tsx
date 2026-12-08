@@ -1,22 +1,30 @@
 import { assetUrl } from '../../utils/assetUrl';
 import type { SigilTheme } from '../../types/domain';
 
-const THEME_TOKEN_MAP: Record<SigilTheme, { primary: string; soft: string }> = {
-  violet: { primary: 'var(--mc-accent)', soft: 'var(--mc-accent-soft)' },
-  emerald: { primary: 'var(--mc-accent-emerald)', soft: 'var(--mc-accent-emerald-soft)' },
-  blue: { primary: 'var(--mc-accent-blue)', soft: 'var(--mc-accent-blue-soft)' },
-  amber: { primary: 'var(--mc-status-update)', soft: 'var(--mc-status-update-bg)' },
-  crimson: { primary: 'var(--mc-status-risk)', soft: 'var(--mc-status-risk-bg)' },
+const THEME_TOKEN_MAP: Record<SigilTheme, { soft: string }> = {
+  violet: { soft: 'var(--mc-accent-soft)' },
+  emerald: { soft: 'var(--mc-accent-emerald-soft)' },
+  blue: { soft: 'var(--mc-accent-blue-soft)' },
+  amber: { soft: 'var(--mc-status-update-bg)' },
+  crimson: { soft: 'var(--mc-status-risk-bg)' },
 };
 
-export function ArcaneHeroSigil() {
+export function ArcaneHeroSigil({
+  offset = { x: 0, y: 0 },
+}: {
+  offset?: { x: number; y: number };
+}) {
   return (
     <img
-      src={assetUrl('images/hero-mage.jpg')}
+      src={assetUrl('images/hero-character.png')}
       alt="MAGICCHEAT"
-      className="mc-hero-figure mc-sigil-assemble"
+      className="mc-hero-figure"
       loading="eager"
       decoding="async"
+      style={{
+        transform: `translateX(calc(-50% + ${offset.x}px)) translateY(${offset.y}px)`,
+        transition: 'transform 0.22s ease-out',
+      }}
     />
   );
 }
@@ -25,7 +33,7 @@ export function ArcaneArtworkBanner({
   coverImage,
   title,
   subtitle,
-  theme = 'violet',
+  theme = 'blue',
   height = 160,
   showTitle = false,
 }: {

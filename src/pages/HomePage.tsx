@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   Activity,
   ArrowRight,
@@ -7,7 +7,6 @@ import {
   ExternalLink,
   HelpCircle,
   MessageCircle,
-  Search,
 } from 'lucide-react';
 import {
   DISCORD_URL,
@@ -23,25 +22,29 @@ import { GameCard } from '../components/cards/GameCard';
 import { ProductCard } from '../components/cards/ProductCard';
 import { RankCard } from '../components/cards/RankCard';
 import { Button } from '../components/ui/Button';
+import { CountUp } from '../components/ui/CountUp';
+import { MaskText } from '../components/ui/MaskText';
 import { RevealSection } from '../components/ui/RevealSection';
 import { SeoHead } from '../components/ui/SeoHead';
 import { StatusBadge } from '../components/ui/NavigationUI';
 
 export function HomePage({ onOpenSupport }: { onOpenSupport: () => void }) {
   const { data, currentRank } = useStore();
-  const navigate = useNavigate();
-  const [quickSearch, setQuickSearch] = useState('');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
+  const [selectedGameFilter, setSelectedGameFilter] = useState<string>('all');
 
   const popularGames = useMemo(
     () => data.games.filter((g) => g.popular).slice(0, 6),
     [data.games]
   );
 
-  const featuredProducts = useMemo(
-    () => data.products.filter((p) => p.isFeatured).slice(0, 4),
-    [data.products]
-  );
+  const visibleProducts = useMemo(() => {
+    if (selectedGameFilter === 'all') {
+      return data.products.filter((p) => p.isFeatured).slice(0, 4);
+    }
+    return data.products.filter((p) => p.gameSlug === selectedGameFilter).slice(0, 4);
+  }, [data.products, selectedGameFilter]);
 
   const statusCounts = useMemo(() => {
     return {
@@ -51,9 +54,11 @@ export function HomePage({ onOpenSupport }: { onOpenSupport: () => void }) {
     };
   }, [data.products]);
 
-  const handleQuickSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    navigate(`/catalog?q=${encodeURIComponent(quickSearch.trim())}`);
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setMouseOffset({ x: nx * 14, y: ny * 10 });
   };
 
   return (
@@ -70,108 +75,108 @@ export function HomePage({ onOpenSupport }: { onOpenSupport: () => void }) {
         }}
       />
 
-      {/* Full-bleed Commercial Hero Stage (no enclosing box) */}
-      <section className="mc-hero-stage">
+      {/* 1. HERO STAGE (Ghost One structure, no search bar here, no square behind character) */}
+      <section className="mc-hero-stage" onMouseMove={handleHeroMouseMove}>
+        <div className="mc-hero-grid-bg" aria-hidden="true" />
+        <div className="mc-hero-rays" aria-hidden="true" />
+
         <div className="mc-hero-wordmark-wrap" aria-hidden="true">
-          <div className="mc-hero-wordmark-inner">
-            <span className="mc-hero-wordmark">MAGIC</span>
-            <span className="mc-hero-wordmark mc-hero-wordmark--accent">CHEAT</span>
-          </div>
+          <MaskText delay={40}>
+            <div className="mc-hero-wordmark-inner">
+              <span className="mc-hero-wordmark">MAGIC</span>
+              <span className="mc-hero-wordmark mc-hero-wordmark--accent">CHEAT</span>
+            </div>
+          </MaskText>
         </div>
 
-        <ArcaneHeroSigil />
+        <ArcaneHeroSigil offset={mouseOffset} />
         <div className="mc-hero-vignette" />
 
         <div className="mc-hero-bottom">
-          <div className="mc-hero-copy">
+          <div>
             <h1
               className="mc-display-gradient"
-              style={{ fontSize: 'clamp(28px, 3.6vw, 48px)' }}
+              style={{ fontSize: 'clamp(28px, 3.2vw, 44px)', marginBottom: 10 }}
             >
               MAGICCHEAT
             </h1>
-            <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--mc-text-primary)' }}>
-              {data.homeSettings.heroTitle}
-            </p>
-            <p className="mc-muted" style={{ fontSize: 14.5 }}>
-              {data.homeSettings.heroSubtitle}
+            <p className="mc-hero-lead">
+              {data.homeSettings.heroTitle}. {data.homeSettings.heroSubtitle}
             </p>
           </div>
 
-          <div className="mc-hero-controls">
-            <form
-              onSubmit={handleQuickSearch}
-              style={{
-                display: 'flex',
-                gap: 8,
-                width: '100%',
-                flexWrap: 'wrap',
-              }}
-            >
-              <div style={{ position: 'relative', flex: '1 1 210px', minWidth: 0 }}>
-                <Search
-                  size={17}
-                  color="var(--mc-text-muted)"
-                  style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)' }}
-                />
-                <input
-                  className="mc-input"
-                  value={quickSearch}
-                  onChange={(e) => setQuickSearch(e.target.value)}
-                  placeholder="Поиск: CS2, Tarkov, Rust..."
-                  aria-label="Поиск по каталогу"
-                  style={{ paddingLeft: 42 }}
-                />
-              </div>
-              <Button type="submit" variant="secondary">
-                Найти
-              </Button>
-            </form>
-
-            <div className="mc-hero-cta-row">
-              <Link to="/catalog" className="mc-btn mc-btn--primary mc-btn--lg">
-                Перейти в каталог <ArrowRight size={17} />
-              </Link>
-              <Link to="/statuses" className="mc-btn mc-btn--secondary mc-btn--lg">
-                Статусы
-              </Link>
-            </div>
+          <div className="mc-hero-cta-row">
+            <Link to="/catalog" className="mc-btn mc-btn--primary mc-btn--lg">
+              Перейти в каталог <ArrowRight size={17} />
+            </Link>
+            <Link to="/statuses" className="mc-btn mc-btn--secondary mc-btn--lg">
+              Статусы
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Open Editorial KPI Strip (No nested boxes) */}
+      {/* 2. OPEN KPI STRIP (CountUp animations) */}
       <RevealSection>
         <section className="mc-container">
           <div className="mc-kpi-strip">
-            {[
-              { label: 'Позиций в каталоге', value: `${data.products.length}`, sub: 'Обновляются под патчи' },
-              { label: 'Статус Undetected', value: `${statusCounts.undetected}`, sub: 'Готовы к запуску сейчас' },
-              { label: 'Максимальный ранг', value: '15%', sub: 'Постоянная скидка «Архимаг»' },
-              { label: 'Реферальный бонус', value: '5%', sub: 'На баланс с покупок друзей' },
-            ].map((stat) => (
-              <div key={stat.label} className="mc-kpi-cell">
-                <span className="mc-subtle" style={{ fontSize: 12.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  {stat.label}
-                </span>
-                <span className="mc-display mc-mono" style={{ fontSize: 34, color: 'var(--mc-text-primary)' }}>
-                  {stat.value}
-                </span>
-                <span className="mc-muted" style={{ fontSize: 13 }}>
-                  {stat.sub}
-                </span>
-              </div>
-            ))}
+            <div className="mc-kpi-cell">
+              <span className="mc-subtle" style={{ fontSize: 12.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Позиций в каталоге
+              </span>
+              <span className="mc-display-gradient mc-mono" style={{ fontSize: 'clamp(34px, 4vw, 52px)' }}>
+                <CountUp end={data.products.length} />
+              </span>
+              <span className="mc-muted" style={{ fontSize: 13 }}>
+                Обновляются под патчи игр
+              </span>
+            </div>
+
+            <div className="mc-kpi-cell">
+              <span className="mc-subtle" style={{ fontSize: 12.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Статус Undetected
+              </span>
+              <span className="mc-display-gradient mc-mono" style={{ fontSize: 'clamp(34px, 4vw, 52px)' }}>
+                <CountUp end={statusCounts.undetected} />
+              </span>
+              <span className="mc-muted" style={{ fontSize: 13 }}>
+                Готовы к запуску сейчас
+              </span>
+            </div>
+
+            <div className="mc-kpi-cell">
+              <span className="mc-subtle" style={{ fontSize: 12.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Максимальный ранг
+              </span>
+              <span className="mc-display-gradient mc-mono" style={{ fontSize: 'clamp(34px, 4vw, 52px)' }}>
+                <CountUp end={15} suffix="%" />
+              </span>
+              <span className="mc-muted" style={{ fontSize: 13 }}>
+                Постоянная скидка «Архимаг»
+              </span>
+            </div>
+
+            <div className="mc-kpi-cell">
+              <span className="mc-subtle" style={{ fontSize: 12.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Реферальный бонус
+              </span>
+              <span className="mc-display-gradient mc-mono" style={{ fontSize: 'clamp(34px, 4vw, 52px)' }}>
+                <CountUp end={5} suffix="%" />
+              </span>
+              <span className="mc-muted" style={{ fontSize: 13 }}>
+                На баланс с покупок друзей
+              </span>
+            </div>
           </div>
         </section>
       </RevealSection>
 
-      {/* Popular Games */}
+      {/* 3. POPULAR GAMES */}
       <RevealSection>
         <section className="mc-section">
           <div className="mc-container">
             <div className="mc-section-head">
-              <h2 className="mc-display" style={{ fontSize: 'clamp(24px, 3vw, 34px)' }}>
+              <h2 className="mc-display" style={{ fontSize: 'clamp(28px, 3.6vw, 44px)' }}>
                 Популярные игры
               </h2>
               <Link to="/catalog" className="mc-btn mc-btn--secondary mc-btn--sm">
@@ -192,21 +197,41 @@ export function HomePage({ onOpenSupport }: { onOpenSupport: () => void }) {
         </section>
       </RevealSection>
 
-      {/* Featured Products */}
+      {/* 4. FEATURED PRODUCTS WITH GAME TABS */}
       <RevealSection>
         <section className="mc-section">
           <div className="mc-container">
             <div className="mc-section-head">
-              <h2 className="mc-display" style={{ fontSize: 'clamp(24px, 3vw, 34px)' }}>
-                Рекомендуемые сборки
+              <h2 className="mc-display" style={{ fontSize: 'clamp(28px, 3.6vw, 44px)' }}>
+                Наша продукция
               </h2>
               <Link to="/accounts" className="mc-btn mc-btn--secondary mc-btn--sm">
                 Игровые аккаунты <ArrowRight size={15} />
               </Link>
             </div>
 
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 22 }}>
+              <button
+                type="button"
+                onClick={() => setSelectedGameFilter('all')}
+                className={`mc-btn mc-btn--sm ${selectedGameFilter === 'all' ? 'mc-btn--primary' : 'mc-btn--ghost'}`}
+              >
+                Топ-сборки
+              </button>
+              {popularGames.slice(0, 5).map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setSelectedGameFilter(g.slug)}
+                  className={`mc-btn mc-btn--sm ${selectedGameFilter === g.slug ? 'mc-btn--primary' : 'mc-btn--ghost'}`}
+                >
+                  {g.name}
+                </button>
+              ))}
+            </div>
+
             <div className="mc-grid-4">
-              {featuredProducts.map((product) => (
+              {visibleProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
@@ -214,14 +239,14 @@ export function HomePage({ onOpenSupport }: { onOpenSupport: () => void }) {
         </section>
       </RevealSection>
 
-      {/* Statuses & Support + Socials + Promo */}
+      {/* 5. STATUSES & SUPPORT */}
       <RevealSection>
         <section className="mc-section">
           <div className="mc-container">
             <div className="mc-grid-2">
               <div className="mc-card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                  <h2 className="mc-display" style={{ fontSize: 22, display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <h2 className="mc-display" style={{ fontSize: 24, display: 'flex', alignItems: 'center', gap: 10 }}>
                     <Activity size={19} color="var(--mc-accent-emerald)" /> Статусы программ
                   </h2>
                   <Link to="/statuses" className="mc-btn mc-btn--ghost mc-btn--sm">
@@ -262,7 +287,7 @@ export function HomePage({ onOpenSupport }: { onOpenSupport: () => void }) {
               </div>
 
               <div className="mc-card" style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
-                <h2 className="mc-display" style={{ fontSize: 22, display: 'flex', alignItems: 'center', gap: 10 }}>
+                <h2 className="mc-display" style={{ fontSize: 24, display: 'flex', alignItems: 'center', gap: 10 }}>
                   <MessageCircle size={19} color="var(--mc-accent)" /> Поддержка и акции
                 </h2>
                 <p className="mc-muted" style={{ fontSize: 14 }}>
@@ -313,12 +338,12 @@ export function HomePage({ onOpenSupport }: { onOpenSupport: () => void }) {
         </section>
       </RevealSection>
 
-      {/* Ranking System Preview */}
+      {/* 6. RANKING SYSTEM */}
       <RevealSection>
         <section className="mc-section">
           <div className="mc-container">
             <div className="mc-section-head">
-              <h2 className="mc-display" style={{ fontSize: 'clamp(24px, 3vw, 34px)' }}>
+              <h2 className="mc-display" style={{ fontSize: 'clamp(28px, 3.6vw, 44px)' }}>
                 Система рангов
               </h2>
               <Link to="/ranks" className="mc-btn mc-btn--secondary mc-btn--sm">
@@ -334,7 +359,7 @@ export function HomePage({ onOpenSupport }: { onOpenSupport: () => void }) {
         </section>
       </RevealSection>
 
-      {/* Recent Purchases & FAQ */}
+      {/* 7. RECENT PURCHASES & FAQ */}
       <RevealSection>
         <section className="mc-section">
           <div className="mc-container">

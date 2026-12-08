@@ -1,18 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="mcCrystal" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#c4b5fd" />
-      <stop offset="50%" stop-color="#8b5cf6" />
-      <stop offset="100%" stop-color="#2dd4a8" />
+    <linearGradient id="mcSteel" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c2d4ff" />
+      <stop offset="55%" stop-color="#7aa2ff" />
+      <stop offset="100%" stop-color="#3b6ef5" />
     </linearGradient>
-    <radialGradient id="mcAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#05050a" stop-opacity="0" />
-    </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#05050a" />
-  <circle cx="32" cy="32" r="27" fill="url(#mcAura)" stroke="#b78bfa" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 3" />
-  <polygon points="32,8 50,24 43,52 21,52 14,24" fill="url(#mcCrystal)" fill-opacity="0.18" stroke="url(#mcCrystal)" stroke-width="2.2" stroke-linejoin="round" />
-  <path d="M32 14L42 27L32 48L22 27L32 14Z" fill="url(#mcCrystal)" fill-opacity="0.85" />
-  <circle cx="32" cy="28" r="3.2" fill="#f4f2ff" />
+  <rect width="64" height="64" rx="16" fill="#06080b" />
+  <polygon points="32,8 50,24 43,52 21,52 14,24" fill="url(#mcSteel)" fill-opacity="0.16" stroke="url(#mcSteel)" stroke-width="2.2" stroke-linejoin="round" />
+  <path d="M32 14L41 27L32 47L23 27L32 14Z" fill="url(#mcSteel)" fill-opacity="0.9" />
+  <circle cx="32" cy="27" r="3" fill="#ffffff" />
 </svg>
